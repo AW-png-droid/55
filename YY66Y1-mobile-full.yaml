@@ -1,0 +1,31 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+proxies:
+  - name: "YY66Y1"
+    type: vless
+    server: 216.36.103.25
+    port: 443
+    uuid: "878809e9-b183-4456-9887-7b65b90b8e7c"
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: amd.com
+    client-fingerprint: safari
+    reality-opts:
+      public-key: "OzMbHBUy1XehodcMmkyyyAY2-0-b0e-iJn-M46n4Zkc"
+      short-id: "3a"
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "YY66Y1"
+      - DIRECT
+
+rules:
+  - MATCH,PROXY
